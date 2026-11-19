@@ -30,7 +30,7 @@ describe('importing entries (SHADE decision 0005 point 15)', () => {
     test = await testInstance([importPlugin, probe], { pluginDirs, site: { languages: { default: 'nl', others: [{ code: 'en', visible: true }] } } })
     setCustomRoles([{ key: 'writer', actions: verbs(POSTS, 'read', 'create') }])
     // The role's row, for the member's reference to it; what it grants is what setCustomRoles says.
-    await test.db.insert(tables.customRoles).values({ key: 'writer', name: 'Writer' })
+    await test.db.insert(tables.teamRoles).values({ key: 'writer', name: 'Writer' })
     const [eva] = await test.db.insert(tables.teamMembers).values({ email: 'eva@example.org', name: 'Eva', role: 'editor' }).returning()
     const [wim] = await test.db.insert(tables.teamMembers).values({ email: 'wim@example.org', name: 'Wim', role: 'editor', customRole: 'writer' }).returning()
     editor = { id: eva!.id, role: 'editor', name: 'Eva' }
