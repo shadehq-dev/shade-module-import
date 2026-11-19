@@ -49,4 +49,4 @@ collections` in its folder, then `npx drizzle-kit generate --config test/testing
 
 ## Licence
 
-Apache-2.0. The SHADE name and brand are RG Digital's (see SHADE's `TRADEMARKS.md`).
+Apache-2.0. RG Digital made the name SHADE and its logo. See SHADE's `TRADEMARKS.md`.
