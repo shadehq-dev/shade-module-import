@@ -32,7 +32,6 @@ export const ImportInput = z.strictObject({
   /** Run: leave out the rows the dry run found errors in, instead of refusing the file. */
   skipErrors: z.boolean().default(false)
 })
-export type ImportInput = z.input<typeof ImportInput>
 
 /** What the screen shows of a collection: its names, and what the member may do with it here. */
 export interface ImportTargetView {
