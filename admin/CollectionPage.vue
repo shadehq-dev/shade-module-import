@@ -4,7 +4,7 @@ import { IMPORT_MAX_BYTES } from '../shared/import'
 
 /**
  * Import and export of one collection, at /plugins/import/collection?collection=<slug> (the button on every
- * collection's list; SHADE decision 0005 point 15).
+ * collection's list; SHADE decision 0008 point 15).
  * - Import: choose a CSV or JSON file and the language of its rows, check it (the dry run: POST
  *   /api/plugins/import/check, nothing written), see per row a new draft, an update of which entry, or what is wrong,
  *   then Import (POST /api/plugins/import/imports), optionally skipping the rows with errors. The file is read here

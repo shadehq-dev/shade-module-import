@@ -52,7 +52,7 @@ import { readImportFile, type ImportFile, type ImportFileRow } from './file.ts'
 import { importRuns } from './imports.sql.ts'
 
 /*
- * Importing entries into one collection (SHADE decision 0005 point 15). A file's rows become new drafts, or new draft
+ * Importing entries into one collection (SHADE decision 0008 point 15). A file's rows become new drafts, or new draft
  * versions of the entries they name (by `id`, else by the collection's slug field); nothing is published or deleted.
  *
  * - The dry run (`checkImport`) reads the file, maps its columns to the collection's top-level fields by name, looks
@@ -61,7 +61,7 @@ import { importRuns } from './imports.sql.ts'
  *   references, unique values), plus what only a whole file can break: a unique value twice in it, and the entries
  *   limit for its new entries. Nothing is written.
  * - The run (`startImport`) checks again, keeps the rows to save on an `import_runs` row, starts SHADE's member run for
- *   the team member (decision 0050 point 11) and queues the first batch. Each batch (`runBatch`, the job `batch`) saves
+ *   the team member (decision 0010 point 11) and queues the first batch. Each batch (`runBatch`, the job `batch`) saves
  *   its rows one by one through `createEntry` and `saveEntry`, as that member with their role as it is at each row:
  *   permissions, field rules, versions and the audit log are a save's. A row that fails is recorded with why and the
  *   import goes on. A member no longer active stops it.
@@ -69,7 +69,7 @@ import { importRuns } from './imports.sql.ts'
  *   progress right after, so a worker that stops loses at most the row between the two (saved again on the next try:
  *   an update saves nothing new; a create could be made twice).
  * - Its own batching, not SHADE's data migrations: those are registered in code and run once per release, not started
- *   by a member with a file (decision 0005 point 15.4).
+ *   by a member with a file (decision 0008 point 15.4).
  */
 
 /** Rows a batch saves. */
@@ -395,7 +395,7 @@ async function checkRows(ctx: ServiceContext, slug: string, file: ImportFile, ch
 }
 
 /**
- * The entries limit (SHADE decision 0002 point 17) for the file's new entries: those past the room left, and all of
+ * The entries limit (SHADE decision 0004 point 15) for the file's new entries: those past the room left, and all of
  * them when the database is full for the team, are errors. Counted as the save counts them, one at a time.
  */
 async function limitCreates(ctx: ServiceContext, creates: Planned[], results: ImportRowCheck[]): Promise<void> {
@@ -409,7 +409,7 @@ async function limitCreates(ctx: ServiceContext, creates: Planned[], results: Im
 }
 
 /**
- * The dry run of importing a file into a collection (SHADE decision 0005 point 15): per row a new draft, a new version
+ * The dry run of importing a file into a collection (SHADE decision 0008 point 15): per row a new draft, a new version
  * of which entry, or what is wrong. Writes nothing. Permission: read, and create or update (per row: a new entry needs
  * create, an update update). VALIDATION for a file it can't read, a singleton or a collection without drafts.
  */
@@ -552,7 +552,7 @@ export async function runBatch(ctx: ServiceContext, job: BatchJob, signal: Abort
   const planned = await prepareRows(first, target, columns, format, batch, record.locale ?? undefined)
   for (const row of planned) {
     if (signal.aborted) {
-      // A stop (SHADE decision 0002 point 15.3): the claim is let go, so the job given back goes on at once from this row.
+      // A stop (SHADE decision 0004 point 13.3): the claim is let go, so the job given back goes on at once from this row.
       await ctx.db.update(importRuns).set({ claimedAt: null }).where(and(eq(importRuns.id, record.id), eq(importRuns.claimedAt, now)))
       signal.throwIfAborted()
     }
@@ -620,7 +620,7 @@ async function readImport(ctx: ServiceContext, id: string): Promise<ImportRecord
   return record
 }
 
-/** An import's progress and result (SHADE decision 0005 point 15). Permission: read, and its own or an admin's. */
+/** An import's progress and result (SHADE decision 0008 point 15). Permission: read, and its own or an admin's. */
 export async function getImport(ctx: ServiceContext, id: string): Promise<ImportView> {
   const record = await readImport(ctx, id)
   const name = record.createdBy ? (await teamMemberNames(ctx.db, [record.createdBy])).get(record.createdBy) : undefined

@@ -8,8 +8,8 @@ import { checkImport, getImport, IMPORT_BATCH, importProblemsCsv, runBatch, star
 import { importRuns } from '../../server/imports.sql.ts'
 import probe, { CATEGORIES, NOTES, POSTS } from '../testing/fixtures/import-probe/plugin.ts'
 
-// Importing entries into one collection (SHADE decision 0005 point 15), as the team member who started it (decision
-// 0050 point 11). Integration tests against Postgres (the plugin SDK's test instance).
+// Importing entries into one collection (SHADE decision 0008 point 15), as the team member who started it (decision
+// 0010 point 11). Integration tests against Postgres (the plugin SDK's test instance).
 
 type Actor = NonNullable<ServiceContext['actor']>
 
@@ -21,7 +21,7 @@ const verbs = (slug: string, ...list: string[]) => list.map(verb => `collections
 const csv = (collection: string, text: string, extra: Record<string, unknown> = {}) => ({ collection, name: 'posts.csv', text, ...extra })
 const json = (collection: string, value: unknown, extra: Record<string, unknown> = {}) => ({ collection, name: 'posts.json', text: JSON.stringify(value), ...extra })
 
-describe('importing entries (SHADE decision 0005 point 15)', () => {
+describe('importing entries (SHADE decision 0008 point 15)', () => {
   let test: TestInstance
   let editor: Actor
   let writer: Actor

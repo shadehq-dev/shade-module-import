@@ -7,7 +7,7 @@ import { ExportQuery, IMPORT_ID_COLUMN, IMPORT_LOCALE_COLUMN } from '../shared/i
  * A collection's entries as CSV (batch E5), in SHADE's dialect (UTF-8 with a byte order mark, CRLF, formulas guarded),
  * so the file goes back in through the import: `id`, `locale`, then each top-level field one cell can hold, written as
  * the import reads it (money in euros, yes or no as `true`/`false`, an entry or a file by its id). Each entry's working
- * copy, the latest saved, as the member sees it: the fields their role hides are left out (SHADE decision 0006 point 16).
+ * copy, the latest saved, as the member sees it: the fields their role hides are left out (SHADE decision 0010 point 18).
  * In another language than the default, only the fields with text per language, and that language's stored text.
  */
 

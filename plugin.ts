@@ -8,9 +8,9 @@ export * from './shared/import.ts'
 
 /**
  * Import and export: a team member imports a CSV or JSON file into one collection, each row a new draft or a new draft
- * version of the entry it names, checked row by row first and saved by a job as that member (SHADE decision 0005
- * point 15; decision 0050 point 11 for the member run). And the other way: a collection's entries as CSV, in the dialect
- * the import reads. Moved out of SHADE's core in batch E5 (decision 0049: entry import and export are plugins). The
+ * version of the entry it names, checked row by row first and saved by a job as that member (SHADE decision 0008
+ * point 15; decision 0010 point 11 for the member run). And the other way: a collection's entries as CSV, in the dialect
+ * the import reads. Moved out of SHADE's core in batch E5 (decision 0002: entry import and export are plugins). The
  * instance's own export and import stay in core.
  */
 export default definePlugin({
@@ -19,7 +19,7 @@ export default definePlugin({
   shade: '^0.1.0',
   description: 'Imports a CSV or JSON file into a collection as drafts, after a check of every row, and exports a collection as CSV.',
 
-  // What it may do (SHADE decision 0008): its admin routes, and its job that saves an import's rows a batch at a time.
+  // What it may do (SHADE decision 0011): its admin routes, and its job that saves an import's rows a batch at a time.
   // The job's data is only the import's id and batch number: the rows wait in its own table.
   capabilities: {
     http: {},
@@ -52,7 +52,7 @@ export default definePlugin({
   },
 
   // A finished import, with the rows it skipped or could not save (what was in the file) and who started it, goes 30
-  // days after it ended (SHADE decision 0018). One still running stays.
+  // days after it ended (SHADE decision 0017). One still running stays.
   retention: [
     {
       key: 'imports',

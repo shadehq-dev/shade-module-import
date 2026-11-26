@@ -2,8 +2,8 @@
 
 A SHADE plugin (`import`): a team member imports a CSV or JSON file into one collection, each row a new draft or a new
 draft version of the entry it names, after a check of every row; and exports a collection's entries as CSV, in the
-dialect the import reads (SHADE decision 0005 point 15). Trusted plugins only. It moved out of SHADE's core in batch E5
-(decision 0049: entry import and export are plugins). The instance's own export and import (decision 0003 point 11)
+dialect the import reads (SHADE decision 0008 point 15). Trusted plugins only. It moved out of SHADE's core in batch E5
+(decision 0002: entry import and export are plugins). The instance's own export and import (decision 0007 point 11)
 stay in core.
 
 ## How it works
@@ -20,7 +20,7 @@ stay in core.
   (`checkEntryWrite`), plus a unique value twice in the file and the entries limit (`roomForEntries`). Nothing is
   written.
 - **The run** (`startImport`, `POST /api/plugins/import/imports`): checked again, the rows kept on an `import_runs` row,
-  SHADE's member run started (`startMemberRun`, SHADE decision 0050 point 11: only in this session route, for the member
+  SHADE's member run started (`startMemberRun`, SHADE decision 0010 point 11: only in this session route, for the member
   signed in with the cookie) and the first batch queued. The job `batch` saves 100 rows per job, each as the member
   with their role as it is at that row (`actAsTeamMember`), through `createEntry` or `saveEntry` (note "Imported"). A
   member no longer active stops the import. Its own batching, not SHADE's data migrations: those are registered in code
