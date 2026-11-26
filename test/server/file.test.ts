@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { readImportFile } from '../../server/file.ts'
 import { IMPORT_MAX_BYTES, IMPORT_MAX_ROWS } from '../../shared/import.ts'
 
-describe('readImportFile (SHADE decision 0005 point 15.1)', () => {
+describe('readImportFile (SHADE decision 0008 point 15.1)', () => {
   it('reads a CSV file with a header row into rows by column, leaving out empty lines', () => {
     const file = readImportFile('posts.csv', '﻿title,slug\r\nOne,one\r\n\r\n"Two, too",two\r\n')
     expect(file).toEqual({

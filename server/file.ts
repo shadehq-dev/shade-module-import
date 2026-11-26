@@ -2,7 +2,7 @@ import { CsvSyntaxError, parseCsv, validation } from '@shadestack/plugin-sdk/ser
 import { IMPORT_MAX_BYTES, IMPORT_MAX_ROWS } from '../shared/import.ts'
 
 /*
- * Reading an import's file (SHADE decision 0005 point 15.1): CSV in the dialect SHADE's own exports write (UTF-8, an
+ * Reading an import's file (SHADE decision 0008 point 15.1): CSV in the dialect SHADE's own exports write (UTF-8, an
  * optional byte order mark, a header row, commas, RFC 4180 quotes, CRLF or LF, and a `'` before a value a spreadsheet
  * would take for a formula), or JSON, an array of objects. The browser reads the file as UTF-8 and sends its text.
  */
