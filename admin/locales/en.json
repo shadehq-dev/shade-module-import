@@ -2,7 +2,6 @@
   "import": {
     "listAction": "Import and export",
     "pageTitle": "Import and export {items}",
-    "back": "Back to {items}",
     "retry": "Try again",
     "export": {
       "title": "Export",
