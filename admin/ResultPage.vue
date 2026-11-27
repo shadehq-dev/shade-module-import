@@ -41,10 +41,7 @@ const issueText = (issue: ImportIssue) => {
 <template>
   <UDashboardPanel id="import-result">
     <template #header>
-      <UDashboardNavbar :title="data ? t('import.import.result.title', { file: data.fileName }) : t('import.listAction')">
-        <template #leading>
-          <UDashboardSidebarCollapse />
-        </template>
+      <AdminTopBar :title="data ? t('import.import.result.title', { file: data.fileName }) : t('import.listAction')">
         <template v-if="data" #right>
           <UButton
             :label="t('import.back', { items: data.collectionName })"
@@ -54,7 +51,7 @@ const issueText = (issue: ImportIssue) => {
             :to="`/collections/${data.collection}`"
           />
         </template>
-      </UDashboardNavbar>
+      </AdminTopBar>
     </template>
 
     <template #body>
