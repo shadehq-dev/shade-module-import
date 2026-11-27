@@ -2,7 +2,6 @@
   "import": {
     "listAction": "Importeren en exporteren",
     "pageTitle": "{items} importeren en exporteren",
-    "back": "Terug naar {items}",
     "retry": "Opnieuw proberen",
     "export": {
       "title": "Exporteren",

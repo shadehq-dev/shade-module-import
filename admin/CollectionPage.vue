@@ -111,20 +111,7 @@ const exportUrl = computed(() => {
 <template>
   <UDashboardPanel id="import-collection">
     <template #header>
-      <UDashboardNavbar :title="t('import.pageTitle', { items })">
-        <template #leading>
-          <UDashboardSidebarCollapse />
-        </template>
-        <template #right>
-          <UButton
-            :label="t('import.back', { items })"
-            icon="i-lucide-arrow-left"
-            color="neutral"
-            variant="outline"
-            :to="`/collections/${slug}`"
-          />
-        </template>
-      </UDashboardNavbar>
+      <AdminTopBar :title="t('import.pageTitle', { items })" :parent="items ? { label: items, to: `/collections/${slug}` } : undefined" />
     </template>
 
     <template #body>

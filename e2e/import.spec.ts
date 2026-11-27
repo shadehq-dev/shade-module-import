@@ -72,7 +72,8 @@ test('checks a CSV file row by row, imports it as drafts and shows the result', 
   // Imported as drafts: the update is a new version of the post, published nowhere.
   const updated = await (await page.request.get(`${POSTS}/${id}`)).json() as { data: { title: string }, meta: { status: string } }
   expect(updated).toMatchObject({ data: { title: `Bijgewerkt ${stamp}` }, meta: { status: 'draft' } })
-  await page.getByRole('link', { name: 'Back to Posts' }).click()
+  // The top bar links back to the collection the import was for.
+  await page.getByRole('navigation', { name: 'Where you are' }).getByRole('link', { name: 'Posts' }).click()
   await expect(page.getByRole('link', { name: `Nieuw ${stamp}` })).toBeVisible()
 })
 
