@@ -116,7 +116,7 @@ const exportUrl = computed(() => {
 
     <template #body>
       <UAlert v-if="error" color="error" variant="subtle" icon="i-lucide-triangle-alert" :description="apiErrorMessage(error)" />
-      <div v-else-if="target" class="flex max-w-4xl flex-col gap-8 text-sm">
+      <div v-else-if="target" class="flex flex-col gap-8 text-sm">
         <p v-if="!target.mayImport && !target.mayExport" class="text-muted">
           {{ t('import.nothing', { items: items.toLowerCase() }) }}
         </p>
@@ -126,7 +126,7 @@ const exportUrl = computed(() => {
             <h2 id="import-heading" class="text-base font-semibold text-highlighted">
               {{ t('import.import.title', { items }) }}
             </h2>
-            <p class="text-muted">
+            <p class="max-w-[70ch] text-muted">
               {{ t('import.import.intro') }}
             </p>
           </div>
@@ -264,7 +264,7 @@ const exportUrl = computed(() => {
             <h2 id="export-heading" class="text-base font-semibold text-highlighted">
               {{ t('import.export.title') }}
             </h2>
-            <p class="text-muted">
+            <p class="max-w-[70ch] text-muted">
               {{ t('import.export.intro') }}
             </p>
           </div>

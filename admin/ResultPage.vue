@@ -50,7 +50,7 @@ const issueText = (issue: ImportIssue) => {
           <UButton :label="t('import.retry')" color="neutral" variant="outline" size="sm" @click="refresh()" />
         </template>
       </UAlert>
-      <div v-else-if="data" class="flex max-w-3xl flex-col gap-6 text-sm" data-testid="import-result">
+      <div v-else-if="data" class="flex flex-col gap-6 text-sm" data-testid="import-result">
         <section class="flex flex-col gap-2">
           <div class="flex flex-wrap items-center gap-2">
             <UBadge
