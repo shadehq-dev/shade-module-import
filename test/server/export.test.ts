@@ -22,7 +22,7 @@ describe('the entries CSV', () => {
 
   beforeEach(async () => {
     test = await testInstance([importPlugin, probe], { pluginDirs, site: { languages: { default: 'nl', others: [{ code: 'en', visible: true }] } } })
-    const [eva] = await test.db.insert(tables.teamMembers).values({ email: 'eva@example.org', name: 'Eva', role: 'editor' }).returning()
+    const [eva] = await test.owner.insert(tables.teamMembers).values({ email: 'eva@example.org', name: 'Eva', role: 'editor' }).returning()
     editor = { id: eva!.id, role: 'editor', name: 'Eva' }
   })
 

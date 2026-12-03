@@ -30,9 +30,9 @@ describe('importing entries (SHADE decision 0008 point 15)', () => {
     test = await testInstance([importPlugin, probe], { pluginDirs, site: { languages: { default: 'nl', others: [{ code: 'en', visible: true }] } } })
     setCustomRoles([{ key: 'writer', actions: verbs(POSTS, 'read', 'create') }])
     // The role's row, for the member's reference to it; what it grants is what setCustomRoles says.
-    await test.db.insert(tables.teamRoles).values({ key: 'writer', name: 'Writer' })
-    const [eva] = await test.db.insert(tables.teamMembers).values({ email: 'eva@example.org', name: 'Eva', role: 'editor' }).returning()
-    const [wim] = await test.db.insert(tables.teamMembers).values({ email: 'wim@example.org', name: 'Wim', role: 'editor', customRole: 'writer' }).returning()
+    await test.owner.insert(tables.teamRoles).values({ key: 'writer', name: 'Writer' })
+    const [eva] = await test.owner.insert(tables.teamMembers).values({ email: 'eva@example.org', name: 'Eva', role: 'editor' }).returning()
+    const [wim] = await test.owner.insert(tables.teamMembers).values({ email: 'wim@example.org', name: 'Wim', role: 'editor', customRole: 'writer' }).returning()
     editor = { id: eva!.id, role: 'editor', name: 'Eva' }
     writer = { id: wim!.id, role: 'editor', name: 'Wim', customRole: 'writer' }
   })
@@ -99,10 +99,10 @@ describe('importing entries (SHADE decision 0008 point 15)', () => {
     expect(updated.meta).toMatchObject({ status: 'published', publishedVersionId: published.meta.publishedVersionId, hasUnpublishedChanges: true })
     expect((await listEntryVersions(as(), POSTS, fietsen.id, {})).items[0]).toMatchObject({ note: 'Imported', authorId: editor.id })
     expect((await getEntry(as(), POSTS, wandelen.id)).data).toMatchObject({ title: 'Wandelen!', slug: 'wandelen-2' })
-    expect((await test.db.select().from(tables.auditLog).where(eq(tables.auditLog.action, 'import.start'))).map(entry => entry.actorId)).toEqual([editor.id])
-    expect((await test.db.select().from(tables.auditLog).where(eq(tables.auditLog.action, `collections.${POSTS}.create`))).filter(entry => entry.summary.includes('Zwemmen')).map(entry => entry.actorId)).toEqual([editor.id])
+    expect((await test.owner.select().from(tables.auditLog).where(eq(tables.auditLog.action, 'import.start'))).map(entry => entry.actorId)).toEqual([editor.id])
+    expect((await test.owner.select().from(tables.auditLog).where(eq(tables.auditLog.action, `collections.${POSTS}.create`))).filter(entry => entry.summary.includes('Zwemmen')).map(entry => entry.actorId)).toEqual([editor.id])
     // The member run ends with the import.
-    expect(await test.db.select().from(tables.teamMemberRuns)).toEqual([])
+    expect(await test.owner.select().from(tables.teamMemberRuns)).toEqual([])
   })
 
   it('reads money in euros and yes or no from CSV cells', async () => {
@@ -164,14 +164,14 @@ describe('importing entries (SHADE decision 0008 point 15)', () => {
     // A member no longer active: the import stops.
     setCustomRoles([{ key: 'writer', actions: verbs(POSTS, 'read', 'create') }])
     const next = await startImport(as(writer), csv(POSTS, 'title,slug\nDrie,drie\n'))
-    await test.db.update(tables.teamMembers).set({ active: false }).where(eq(tables.teamMembers.id, writer.id))
+    await test.owner.update(tables.teamMembers).set({ active: false }).where(eq(tables.teamMembers.id, writer.id))
     await work()
     expect(await getImport(as(writer), next.id)).toMatchObject({ status: 'failed', error: 'The team member who started this work is no longer active', created: 0 })
   })
 
   it('starts only on a session request of a team member, never for a context it made up', async () => {
     await expect(startImport(test.ctx('editor', { extra: { actor: editor } }), csv(POSTS, 'title,slug\nA,a\n'))).rejects.toMatchObject({ code: 'FORBIDDEN', key: 'team.errors.memberRunSessionOnly' })
-    expect(await test.db.select().from(importRuns)).toEqual([])
+    expect(await test.owner.select().from(importRuns)).toEqual([])
   })
 
   it('refuses a slug an entry in the trash keeps, naming the trash, and a unique value twice in the file', async () => {
@@ -210,7 +210,7 @@ describe('importing entries (SHADE decision 0008 point 15)', () => {
     const stop = new AbortController()
     stop.abort()
     await expect(runBatch(test.ctx(null), { id: started.id, batches: 0 }, stop.signal)).rejects.toBeTruthy()
-    const [record] = await test.db.select().from(importRuns).where(eq(importRuns.id, started.id))
+    const [record] = await test.owner.select().from(importRuns).where(eq(importRuns.id, started.id))
     expect(record).toMatchObject({ claimedAt: null, done: 0, status: 'running' })
     await work()
     expect(await getImport(as(), started.id)).toMatchObject({ status: 'done', created: 1 })
@@ -224,7 +224,7 @@ describe('importing entries (SHADE decision 0008 point 15)', () => {
     const admin = test.ctx('admin')
     expect((await purgeExpired(admin, new Date(Date.now() + 29 * DAY_MS)))['import.imports']).toBeUndefined()
     expect((await purgeExpired(admin, new Date(Date.now() + 31 * DAY_MS)))['import.imports']).toBe(1)
-    expect((await test.db.select({ id: importRuns.id }).from(importRuns)).map(row => row.id)).toEqual([running.id])
+    expect((await test.owner.select({ id: importRuns.id }).from(importRuns)).map(row => row.id)).toEqual([running.id])
     await expect(getImport(as(), done.id)).rejects.toMatchObject({ code: 'NOT_FOUND' })
   })
 
@@ -233,7 +233,7 @@ describe('importing entries (SHADE decision 0008 point 15)', () => {
     const started = await startImport(as(), csv(POSTS, `title,slug\n${rows.join('\n')}\n`))
     await work()
     expect(await getImport(as(), started.id)).toMatchObject({ status: 'done', done: IMPORT_BATCH + 5, created: IMPORT_BATCH + 5 })
-    const [record] = await test.db.select().from(importRuns).where(eq(importRuns.id, started.id))
+    const [record] = await test.owner.select().from(importRuns).where(eq(importRuns.id, started.id))
     expect(record).toMatchObject({ rows: [], batches: 2 })
   })
 })
