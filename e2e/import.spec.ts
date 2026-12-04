@@ -25,7 +25,7 @@ test('checks a CSV file row by row, imports it as drafts and shows the result', 
 
   await page.goto('/collections/import-probe-posts')
   await page.getByTestId('list-action-import').click()
-  await expect(page).toHaveURL(/\/plugins\/import\/collection\?collection=import-probe-posts$/)
+  await expect(page).toHaveURL(/\/modules\/import\/collection\?collection=import-probe-posts$/)
   const section = page.getByTestId('import-section')
   await expect(section.getByRole('heading', { name: 'Import Posts' })).toBeVisible()
   const csv = [
@@ -53,7 +53,7 @@ test('checks a CSV file row by row, imports it as drafts and shows the result', 
   await start.click()
 
   // The result screen follows the import to the end.
-  await expect(page).toHaveURL(/\/plugins\/import\/result\?id=[0-9a-f-]+$/)
+  await expect(page).toHaveURL(/\/modules\/import\/result\?id=[0-9a-f-]+$/)
   const result = page.getByTestId('import-result')
   await expect(result.getByTestId('import-status')).toHaveText('Done', { timeout: 30_000 })
   await expect(result.getByTestId('import-created')).toHaveText('1')
