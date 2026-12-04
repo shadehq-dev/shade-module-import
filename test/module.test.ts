@@ -16,7 +16,7 @@ describe('import manifest', () => {
       ['GET', '/imports/:id/problems.csv', 'session', null],
       ['GET', '/export.csv', 'session', null]
     ])
-    expect(importModule.admin?.listActions).toEqual([{ label: 'import.listAction', icon: 'i-lucide-file-up', to: '/plugins/import/collection' }])
+    expect(importModule.admin?.listActions).toEqual([{ label: 'import.listAction', icon: 'i-lucide-file-up', to: '/modules/import/collection' }])
   })
 
   it('has its texts in English and Dutch', () => {

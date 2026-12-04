@@ -83,7 +83,7 @@ test('exports the posts as CSV, which goes back in, and takes a file larger than
   expect(created.ok()).toBe(true)
   const { id } = await created.json() as { id: string }
 
-  await page.goto('/plugins/import/collection?collection=import-probe-posts')
+  await page.goto('/modules/import/collection?collection=import-probe-posts')
   const exportSection = page.getByTestId('export-section')
   await expect(exportSection.getByRole('heading', { name: 'Export' })).toBeVisible()
   await expectAccessible(page)

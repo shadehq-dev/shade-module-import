@@ -3,7 +3,7 @@ import type { ImportCheck, ImportIssue, ImportTargetView, ImportView } from '../
 import { IMPORT_MAX_BYTES } from '../shared/import'
 
 /**
- * Import and export of one collection, at /plugins/import/collection?collection=<slug> (the button on every
+ * Import and export of one collection, at /modules/import/collection?collection=<slug> (the button on every
  * collection's list; SHADE decision 0008 point 15).
  * - Import: choose a CSV or JSON file and the language of its rows, check it (the dry run: POST
  *   /api/packages/import/check, nothing written), see per row a new draft, an update of which entry, or what is wrong,
@@ -86,7 +86,7 @@ async function start() {
   busy.value = 'start'
   try {
     const started = await $fetch<ImportView>('/api/packages/import/imports', { method: 'POST', body: bodyOf(true) })
-    await navigateTo({ path: '/plugins/import/result', query: { id: started.id } })
+    await navigateTo({ path: '/modules/import/result', query: { id: started.id } })
   } catch (failure) {
     toast.add({ title: t('import.import.startFailed'), description: apiErrorMessage(failure), color: 'error' })
   } finally {

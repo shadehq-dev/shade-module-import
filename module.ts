@@ -42,12 +42,12 @@ export default defineModule({
   admin: {
     locales: 'admin/locales',
     pages: [
-      { path: '/plugins/import/collection', name: 'import-collection', file: 'admin/CollectionPage.vue' },
-      { path: '/plugins/import/result', name: 'import-result', file: 'admin/ResultPage.vue' }
+      { path: '/modules/import/collection', name: 'import-collection', file: 'admin/CollectionPage.vue' },
+      { path: '/modules/import/result', name: 'import-result', file: 'admin/ResultPage.vue' }
     ],
     // On every collection's list: its import and its CSV (the page shows what the member may do).
     listActions: [
-      { label: 'import.listAction', icon: 'i-lucide-file-up', to: '/plugins/import/collection' }
+      { label: 'import.listAction', icon: 'i-lucide-file-up', to: '/modules/import/collection' }
     ]
   },
 
