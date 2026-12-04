@@ -13,7 +13,7 @@ const POSTS = '/api/collections/import-probe-posts'
 
 test.beforeEach(async ({ page }) => {
   for (const plugin of ['import-probe', 'import']) {
-    expect((await page.request.put(`/api/plugins/catalog/${plugin}/enabled`, { data: { enabled: true } })).ok()).toBe(true)
+    expect((await page.request.put(`/api/packages/catalog/${plugin}/enabled`, { data: { enabled: true } })).ok()).toBe(true)
   }
 })
 
@@ -64,7 +64,7 @@ test('checks a CSV file row by row, imports it as drafts and shows the result', 
 
   // The rows that were not imported, with why, to correct and import again.
   const importId = new URL(page.url()).searchParams.get('id')
-  const download = await page.request.get(`/api/plugins/import/imports/${importId}/problems.csv`)
+  const download = await page.request.get(`/api/packages/import/imports/${importId}/problems.csv`)
   expect(download.ok()).toBe(true)
   expect(await download.text()).toContain(`4,Fout ${stamp},niet een slug,,"slug: `)
   await expect(result.getByTestId('import-download')).toBeVisible()
@@ -89,14 +89,14 @@ test('exports the posts as CSV, which goes back in, and takes a file larger than
   await expectAccessible(page)
   const [download] = await Promise.all([page.waitForEvent('download'), exportSection.getByTestId('export-download').click()])
   expect(download.suggestedFilename()).toBe('import-probe-posts.csv')
-  const csv = await (await page.request.get('/api/plugins/import/export.csv?collection=import-probe-posts')).text()
+  const csv = await (await page.request.get('/api/packages/import/export.csv?collection=import-probe-posts')).text()
   expect(csv).toContain(`${id},,Mok ${stamp},mok-${stamp},`)
   expect(csv).toContain(',12.50,')
 
   // Back in through the check: the post it names, unchanged. A file over 1 MB (the API's default) is taken too. A switch
   // takes no empty cell (an empty cell is no value), so the rows fill it.
   const padding = `\r\n${Array.from({ length: 4000 }, (_, i) => `,,Vulling ${i},vulling-${stamp}-${i},,${'x'.repeat(290)},,false`).join('\r\n')}`
-  const check = await page.request.post('/api/plugins/import/check', { data: { collection: 'import-probe-posts', name: 'posts.csv', text: `${csv.trimEnd()}${padding}\r\n` } })
+  const check = await page.request.post('/api/packages/import/check', { data: { collection: 'import-probe-posts', name: 'posts.csv', text: `${csv.trimEnd()}${padding}\r\n` } })
   expect(check.ok()).toBe(true)
   const body = await check.json() as { rows: { action: string, entry?: { id: string } }[] }
   expect(body.rows.find(row => row.entry?.id === id)).toMatchObject({ action: 'update' })

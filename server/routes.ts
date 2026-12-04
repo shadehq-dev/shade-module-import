@@ -9,7 +9,7 @@ const csvFile = (fileName: string, csv: string) => new Response(csv, {
 })
 
 /**
- * The module's routes, under `/api/plugins/import`: team members signed in (`session`), with their own rights. Checking
+ * The module's routes, under `/api/packages/import`: team members signed in (`session`), with their own rights. Checking
  * and starting an import take the file's text, up to 5 MB, so they have a body limit of their own; starting one
  * needs the session cookie (SHADE's member run), never a token.
  */

@@ -4,14 +4,14 @@ import type { ImportIssue, ImportView } from '../shared/import'
 /**
  * An import's result, at /plugins/import/result?id=<import> (SHADE decision 0008 point 15): how far the job got, what
  * it created, updated or left alone, and the rows it skipped or could not save, with why and as a CSV to correct and
- * import again. Looks again every 2 seconds while it runs. GET /api/plugins/import/imports/:id; only for whoever
+ * import again. Looks again every 2 seconds while it runs. GET /api/packages/import/imports/:id; only for whoever
  * started it, and admins.
  */
 const { t, te } = useI18n()
 const route = useRoute()
 
 const id = computed(() => String(route.query.id ?? ''))
-const url = computed(() => `/api/plugins/import/imports/${encodeURIComponent(id.value)}`)
+const url = computed(() => `/api/packages/import/imports/${encodeURIComponent(id.value)}`)
 const { data, error, refresh } = await useFetch<ImportView>(url)
 useSeoMeta({ title: () => data.value ? t('import.import.result.title', { file: data.value.fileName }) : t('import.listAction') })
 

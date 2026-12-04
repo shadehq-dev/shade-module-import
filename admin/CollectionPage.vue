@@ -6,10 +6,10 @@ import { IMPORT_MAX_BYTES } from '../shared/import'
  * Import and export of one collection, at /plugins/import/collection?collection=<slug> (the button on every
  * collection's list; SHADE decision 0008 point 15).
  * - Import: choose a CSV or JSON file and the language of its rows, check it (the dry run: POST
- *   /api/plugins/import/check, nothing written), see per row a new draft, an update of which entry, or what is wrong,
- *   then Import (POST /api/plugins/import/imports), optionally skipping the rows with errors. The file is read here
+ *   /api/packages/import/check, nothing written), see per row a new draft, an update of which entry, or what is wrong,
+ *   then Import (POST /api/packages/import/imports), optionally skipping the rows with errors. The file is read here
  *   as UTF-8 and sent as text. The import runs on the worker; its result screen follows it.
- * - Export: every entry as CSV in a chosen language (GET /api/plugins/import/export.csv), which goes back in.
+ * - Export: every entry as CSV in a chosen language (GET /api/packages/import/export.csv), which goes back in.
  * What the member may do decides which parts show; the routes check it again.
  */
 const { t, te } = useI18n()
@@ -19,7 +19,7 @@ const { languages, codes, load, nameOf } = useLanguages()
 onMounted(() => void load().catch(() => {}))
 
 const slug = computed(() => String(route.query.collection ?? ''))
-const { data: target, error } = await useFetch<ImportTargetView>('/api/plugins/import/collection', { query: computed(() => ({ collection: slug.value })) })
+const { data: target, error } = await useFetch<ImportTargetView>('/api/packages/import/collection', { query: computed(() => ({ collection: slug.value })) })
 const items = computed(() => target.value?.labels.plural ?? '')
 useSeoMeta({ title: () => t('import.pageTitle', { items: items.value }) })
 
@@ -70,7 +70,7 @@ async function checkFile() {
   if (!file.value) return
   busy.value = 'check'
   try {
-    check.value = await $fetch<ImportCheck>('/api/plugins/import/check', { method: 'POST', body: bodyOf(false) })
+    check.value = await $fetch<ImportCheck>('/api/packages/import/check', { method: 'POST', body: bodyOf(false) })
     skipErrors.value = false
   } catch (failure) {
     check.value = null
@@ -85,7 +85,7 @@ const canStart = computed(() => !!check.value && check.value.totals.create + che
 async function start() {
   busy.value = 'start'
   try {
-    const started = await $fetch<ImportView>('/api/plugins/import/imports', { method: 'POST', body: bodyOf(true) })
+    const started = await $fetch<ImportView>('/api/packages/import/imports', { method: 'POST', body: bodyOf(true) })
     await navigateTo({ path: '/plugins/import/result', query: { id: started.id } })
   } catch (failure) {
     toast.add({ title: t('import.import.startFailed'), description: apiErrorMessage(failure), color: 'error' })
@@ -104,7 +104,7 @@ const exportLanguage = ref<string | undefined>(undefined)
 const exportUrl = computed(() => {
   const query = new URLSearchParams({ collection: slug.value })
   if (exportLanguage.value && exportLanguage.value !== languages.value?.default) query.set('locale', exportLanguage.value)
-  return `/api/plugins/import/export.csv?${query.toString()}`
+  return `/api/packages/import/export.csv?${query.toString()}`
 })
 </script>
 
