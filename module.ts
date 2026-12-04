@@ -16,7 +16,7 @@ export * from './shared/import.ts'
 export default defineModule({
   name: 'import',
   version: '0.1.0',
-  shade: '^0.1.0',
+  shade: '^0.1.0-next.0',
   description: 'Imports a CSV or JSON file into a collection as drafts, after a check of every row, and exports a collection as CSV.',
 
   // What it may do (SHADE decision 0011): its admin routes, and its job that saves an import's rows a batch at a time.
