@@ -9,7 +9,7 @@ stay in core.
 ## How it works
 
 - **Where:** a button on every collection's list (the `admin` part's `listActions`) opens
-  `/plugins/import/collection?collection=<slug>`: Import for members who may create or update the collection's entries,
+  `/modules/import/collection?collection=<slug>`: Import for members who may create or update the collection's entries,
   Export for those who may read it. A collection that is a single entry, or has no drafts, is never imported into.
 - **The file** (`server/file.ts`): CSV in SHADE's dialect, or JSON, an array of objects; at most 5 MB and 5,000 rows.
   The page reads it as UTF-8 and sends its text; the routes that take it have a body limit of their own (6 MB, SHADE's

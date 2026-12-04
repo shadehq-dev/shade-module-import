@@ -2,7 +2,7 @@
 import type { ImportIssue, ImportView } from '../shared/import'
 
 /**
- * An import's result, at /plugins/import/result?id=<import> (SHADE decision 0008 point 15): how far the job got, what
+ * An import's result, at /modules/import/result?id=<import> (SHADE decision 0008 point 15): how far the job got, what
  * it created, updated or left alone, and the rows it skipped or could not save, with why and as a CSV to correct and
  * import again. Looks again every 2 seconds while it runs. GET /api/packages/import/imports/:id; only for whoever
  * started it, and admins.
