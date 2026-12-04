@@ -1,6 +1,6 @@
 import '../shared/actions.ts'
-import { assertCan, csvCell, fieldToText, getEntryText, listEntries, notFound, parseInput, readSiteSettings, validation, type ServiceContext } from '@shadestack/plugin-sdk/server'
-import { getCollection, isTranslatable, type FieldDescriptor } from '@shadestack/plugin-sdk/shared'
+import { assertCan, csvCell, fieldToText, getEntryText, listEntries, notFound, parseInput, readSiteSettings, validation, type ServiceContext } from '@shadestack/module-sdk/server'
+import { getCollection, isTranslatable, type FieldDescriptor } from '@shadestack/module-sdk/shared'
 import { ExportQuery, IMPORT_ID_COLUMN, IMPORT_LOCALE_COLUMN } from '../shared/import.ts'
 
 /*

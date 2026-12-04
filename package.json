@@ -1,5 +1,5 @@
 {
-  "name": "shade-plugin-import",
+  "name": "@shadestack/module-import",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -17,11 +17,11 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "test:e2e": "node node_modules/@shadestack/e2e/run.ts test --config e2e/playwright.config.ts",
-    "package": "shade-plugin build --out dist",
+    "package": "shade-module build --out dist",
     "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
-    "@shadestack/plugin-sdk": "workspace:^",
+    "@shadestack/module-sdk": "workspace:^",
     "drizzle-orm": "^0.45.3",
     "zod": "^4.6.7"
   },

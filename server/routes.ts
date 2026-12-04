@@ -1,4 +1,4 @@
-import type { PluginRoute } from '@shadestack/plugin-sdk/server'
+import type { ModuleRoute } from '@shadestack/module-sdk/server'
 import { IMPORT_BODY_LIMIT } from '../shared/import.ts'
 import { entriesCsv } from './export.ts'
 import { checkImport, describeTarget, getImport, importProblemsCsv, startImport } from './import.ts'
@@ -9,11 +9,11 @@ const csvFile = (fileName: string, csv: string) => new Response(csv, {
 })
 
 /**
- * The plugin's routes, under `/api/plugins/import`: team members signed in (`session`), with their own rights. Checking
+ * The module's routes, under `/api/plugins/import`: team members signed in (`session`), with their own rights. Checking
  * and starting an import take the file's text, up to 5 MB, so they have a body limit of their own; starting one
  * needs the session cookie (SHADE's member run), never a token.
  */
-export const routes: PluginRoute[] = [
+export const routes: ModuleRoute[] = [
   {
     // What the screen shows of a collection (`?collection=<slug>`): its names, and what the member may do with it.
     method: 'GET',
@@ -29,7 +29,7 @@ export const routes: PluginRoute[] = [
     handler: (ctx, request) => checkImport(ctx, request.body)
   },
   {
-    // Starts the import (checked again), saved by the plugin's job; answers the import to follow.
+    // Starts the import (checked again), saved by the module's job; answers the import to follow.
     method: 'POST',
     path: '/imports',
     bodyLimit: IMPORT_BODY_LIMIT,

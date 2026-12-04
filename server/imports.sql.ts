@@ -1,12 +1,12 @@
 import { sql } from 'drizzle-orm'
 import { check, index, integer, jsonb, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core'
-import { teamMemberReference } from '@shadestack/plugin-sdk/server'
+import { teamMemberReference } from '@shadestack/module-sdk/server'
 import type { ImportProblem } from '../shared/import.ts'
 import type { ImportFileRow } from './file.ts'
 
 /**
  * Imports of entries into one collection (SHADE decision 0008 point 15): the rows a team member's import still has to
- * save, how far it got and what it did. The plugin's job saves its rows a batch at a time, as that team member (SHADE's
+ * save, how far it got and what it did. The module's job saves its rows a batch at a time, as that team member (SHADE's
  * member run, decision 0010 point 11). The rows to save are cleared when it ends; what was skipped or failed stays,
  * for the result screen and the CSV of those rows, until retention deletes the import.
  */

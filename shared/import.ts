@@ -2,7 +2,7 @@ import * as z from 'zod'
 
 /*
  * Importing entries into one collection (SHADE decision 0008 point 15): a CSV or JSON file, checked row by row first
- * (the dry run), then saved as drafts by the plugin's job, as the team member who started it. And the other way: a
+ * (the dry run), then saved as drafts by the module's job, as the team member who started it. And the other way: a
  * collection's entries as CSV in the same dialect, which goes back in.
  */
 

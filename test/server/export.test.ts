@@ -1,17 +1,17 @@
 import { fileURLToPath } from 'node:url'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { deleteEntry, type ServiceContext } from '@shadestack/plugin-sdk/server'
-import { createEntry, getEntry, listEntries, runQueuedJobs, sessionRouteContext, setCustomRoles, tables, testInstance, type TestInstance } from '@shadestack/plugin-sdk/testing'
-import importPlugin from '../../plugin.ts'
+import { deleteEntry, type ServiceContext } from '@shadestack/module-sdk/server'
+import { createEntry, getEntry, listEntries, runQueuedJobs, sessionRouteContext, setCustomRoles, tables, testInstance, type TestInstance } from '@shadestack/module-sdk/testing'
+import importModule from '../../module.ts'
 import { entriesCsv } from '../../server/export.ts'
 import { getImport, startImport } from '../../server/import.ts'
-import probe, { CATEGORIES, NOTES, POSTS } from '../testing/fixtures/import-probe/plugin.ts'
+import probe, { CATEGORIES, NOTES, POSTS } from '../testing/fixtures/import-probe/module.ts'
 
 // A collection's entries as CSV (batch E5), in the dialect the import reads, so the file goes back in.
 
 type Actor = NonNullable<ServiceContext['actor']>
 
-const pluginDirs = {
+const moduleDirs = {
   import: fileURLToPath(new URL('../..', import.meta.url)),
   'import-probe': fileURLToPath(new URL('../testing/fixtures/import-probe', import.meta.url))
 }
@@ -21,7 +21,7 @@ describe('the entries CSV', () => {
   let editor: Actor
 
   beforeEach(async () => {
-    test = await testInstance([importPlugin, probe], { pluginDirs, site: { languages: { default: 'nl', others: [{ code: 'en', visible: true }] } } })
+    test = await testInstance([importModule, probe], { moduleDirs, site: { languages: { default: 'nl', others: [{ code: 'en', visible: true }] } } })
     const [eva] = await test.owner.insert(tables.teamMembers).values({ email: 'eva@example.org', name: 'Eva', role: 'editor' }).returning()
     editor = { id: eva!.id, role: 'editor', name: 'Eva' }
   })

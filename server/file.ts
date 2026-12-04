@@ -1,4 +1,4 @@
-import { CsvSyntaxError, parseCsv, validation } from '@shadestack/plugin-sdk/server'
+import { CsvSyntaxError, parseCsv, validation } from '@shadestack/module-sdk/server'
 import { IMPORT_MAX_BYTES, IMPORT_MAX_ROWS } from '../shared/import.ts'
 
 /*
