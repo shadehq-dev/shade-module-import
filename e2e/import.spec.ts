@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { expectAccessible } from '@shadestack/e2e/a11y'
 
 /*
- * Import and export (SHADE decision 0008 point 15): from a collection's list, the plugin's button opens its page; a CSV
+ * Import and export (SHADE decision 0008 point 15): from a collection's list, the module's button opens its page; a CSV
  * file is checked row by row first (a new draft, an update of which post, or what is wrong), then imported with the
  * rows with errors skipped, as the member who started it; the result screen follows the job to the end and offers the
  * rows that were not imported as CSV. The posts' CSV goes back in. The posts are the test fixture's (import-probe).

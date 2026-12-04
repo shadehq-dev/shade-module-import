@@ -1,11 +1,11 @@
-import { definePlugin } from '@shadestack/plugin-sdk/server'
-import { defineCollection } from '@shadestack/plugin-sdk/shared'
+import { defineModule } from '@shadestack/module-sdk/server'
+import { defineCollection } from '@shadestack/module-sdk/shared'
 import { collectionTables } from './server/collections.generated.sql.ts'
 
 /**
- * A fixture of the import plugin's tests: collections to import into, with drafts, a unique slug, text per language,
+ * A fixture of the import module's tests: collections to import into, with drafts, a unique slug, text per language,
  * a date, money, an image and a relation (`posts`), the posts' categories, and one without drafts (`notes`). No
- * instance ever has it. Its tables: `pnpm exec shade-plugin collections` here, then `drizzle-kit generate`.
+ * instance ever has it. Its tables: `pnpm exec shade-module collections` here, then `drizzle-kit generate`.
  */
 export const categories = defineCollection({
   slug: 'import-probe-categories',
@@ -51,7 +51,7 @@ export const POSTS = posts.slug
 export const CATEGORIES = categories.slug
 export const NOTES = notes.slug
 
-export default definePlugin({
+export default defineModule({
   name: 'import-probe',
   version: '0.1.0',
   shade: '*',

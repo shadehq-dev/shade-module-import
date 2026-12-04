@@ -1,9 +1,9 @@
 # Import and export
 
-A SHADE plugin (`import`): a team member imports a CSV or JSON file into one collection, each row a new draft or a new
+A SHADE module (`import`): a team member imports a CSV or JSON file into one collection, each row a new draft or a new
 draft version of the entry it names, after a check of every row; and exports a collection's entries as CSV, in the
-dialect the import reads (SHADE decision 0008 point 15). Trusted plugins only. It moved out of SHADE's core in batch E5
-(decision 0002: entry import and export are plugins). The instance's own export and import (decision 0007 point 11)
+dialect the import reads (SHADE decision 0008 point 15). Trusted modules only. It moved out of SHADE's core in batch E5
+(decision 0002: entry import and export are modules). The instance's own export and import (decision 0007 point 11)
 stay in core.
 
 ## How it works
@@ -44,7 +44,7 @@ stay in core.
 - `e2e/import.spec.ts`: from a collection's list, the check, an import with errors skipped, the result and its CSV;
   the export, back in through the check, and a file over the API's usual 1 MB.
 
-The fixture (`test/testing/fixtures/import-probe`) has its collections' tables generated: `pnpm exec shade-plugin
+The fixture (`test/testing/fixtures/import-probe`) has its collections' tables generated: `pnpm exec shade-module
 collections` in its folder, then `npx drizzle-kit generate --config test/testing/fixtures/import-probe/drizzle.config.ts`.
 
 ## Licence

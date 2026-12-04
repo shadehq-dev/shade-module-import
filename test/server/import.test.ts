@@ -1,19 +1,19 @@
 import { fileURLToPath } from 'node:url'
 import { eq } from 'drizzle-orm'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { deleteEntry, listEntryVersions, publishEntry, type ServiceContext } from '@shadestack/plugin-sdk/server'
-import { createEntry, getEntry, listEntries, purgeExpired, runQueuedJobs, sessionRouteContext, setCustomRoles, tables, testInstance, type TestInstance } from '@shadestack/plugin-sdk/testing'
-import importPlugin from '../../plugin.ts'
+import { deleteEntry, listEntryVersions, publishEntry, type ServiceContext } from '@shadestack/module-sdk/server'
+import { createEntry, getEntry, listEntries, purgeExpired, runQueuedJobs, sessionRouteContext, setCustomRoles, tables, testInstance, type TestInstance } from '@shadestack/module-sdk/testing'
+import importModule from '../../module.ts'
 import { checkImport, getImport, IMPORT_BATCH, importProblemsCsv, runBatch, startImport } from '../../server/import.ts'
 import { importRuns } from '../../server/imports.sql.ts'
-import probe, { CATEGORIES, NOTES, POSTS } from '../testing/fixtures/import-probe/plugin.ts'
+import probe, { CATEGORIES, NOTES, POSTS } from '../testing/fixtures/import-probe/module.ts'
 
 // Importing entries into one collection (SHADE decision 0008 point 15), as the team member who started it (decision
-// 0010 point 11). Integration tests against Postgres (the plugin SDK's test instance).
+// 0010 point 11). Integration tests against Postgres (the module SDK's test instance).
 
 type Actor = NonNullable<ServiceContext['actor']>
 
-const pluginDirs = {
+const moduleDirs = {
   import: fileURLToPath(new URL('../..', import.meta.url)),
   'import-probe': fileURLToPath(new URL('../testing/fixtures/import-probe', import.meta.url))
 }
@@ -27,7 +27,7 @@ describe('importing entries (SHADE decision 0008 point 15)', () => {
   let writer: Actor
 
   beforeEach(async () => {
-    test = await testInstance([importPlugin, probe], { pluginDirs, site: { languages: { default: 'nl', others: [{ code: 'en', visible: true }] } } })
+    test = await testInstance([importModule, probe], { moduleDirs, site: { languages: { default: 'nl', others: [{ code: 'en', visible: true }] } } })
     setCustomRoles([{ key: 'writer', actions: verbs(POSTS, 'read', 'create') }])
     // The role's row, for the member's reference to it; what it grants is what setCustomRoles says.
     await test.owner.insert(tables.teamRoles).values({ key: 'writer', name: 'Writer' })
@@ -44,7 +44,7 @@ describe('importing entries (SHADE decision 0008 point 15)', () => {
 
   /** The import's session route, for `actor` signed in with the cookie. */
   const as = (actor: Actor = editor) => sessionRouteContext(test.ctx('editor', { extra: { actor } }))
-  /** The worker: the plugin's jobs, until none are due. */
+  /** The worker: the module's jobs, until none are due. */
   const work = async () => {
     for (let round = 0; round < 20; round++) if (!(await runQueuedJobs(test.ctx(null))).length) return
   }

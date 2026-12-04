@@ -1,5 +1,5 @@
 import { lt } from 'drizzle-orm'
-import { definePlugin } from '@shadestack/plugin-sdk/server'
+import { defineModule } from '@shadestack/module-sdk/server'
 import { giveUpBatch, runBatch, type BatchJob } from './server/import.ts'
 import { importRuns } from './server/imports.sql.ts'
 import { routes } from './server/routes.ts'
@@ -10,10 +10,10 @@ export * from './shared/import.ts'
  * Import and export: a team member imports a CSV or JSON file into one collection, each row a new draft or a new draft
  * version of the entry it names, checked row by row first and saved by a job as that member (SHADE decision 0008
  * point 15; decision 0010 point 11 for the member run). And the other way: a collection's entries as CSV, in the dialect
- * the import reads. Moved out of SHADE's core in batch E5 (decision 0002: entry import and export are plugins). The
+ * the import reads. Moved out of SHADE's core in batch E5 (decision 0002: entry import and export are modules). The
  * instance's own export and import stay in core.
  */
-export default definePlugin({
+export default defineModule({
   name: 'import',
   version: '0.1.0',
   shade: '^0.1.0',

@@ -34,8 +34,8 @@ import {
   trashedEntryIds,
   validation,
   type ServiceContext
-} from '@shadestack/plugin-sdk/server'
-import { getCollection, isTranslatable, type CollectionConfig, type FieldDescriptor } from '@shadestack/plugin-sdk/shared'
+} from '@shadestack/module-sdk/server'
+import { getCollection, isTranslatable, type CollectionConfig, type FieldDescriptor } from '@shadestack/module-sdk/shared'
 import {
   IMPORT_ID_COLUMN,
   IMPORT_LOCALE_COLUMN,
@@ -526,7 +526,7 @@ async function asMember(ctx: ServiceContext, record: ImportRecord): Promise<Serv
 }
 
 /**
- * Saves the next batch of an import's rows (the plugin's job), as the team member who started it, with their role as
+ * Saves the next batch of an import's rows (the module's job), as the team member who started it, with their role as
  * it is at each row. Skipped when the import has done that batch or ended; handed back while another try has it
  * claimed. Each row's progress is kept as soon as it is saved; the next batch is queued at the end.
  */
