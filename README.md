@@ -14,21 +14,21 @@ stay in core.
 - **The file** (`server/file.ts`): CSV in SHADE's dialect, or JSON, an array of objects; at most 5 MB and 5,000 rows.
   The page reads it as UTF-8 and sends its text; the routes that take it have a body limit of their own (6 MB, SHADE's
   `bodyLimit` for a session route).
-- **The dry run** (`checkImport`, `POST /api/plugins/import/check`): columns mapped to the collection's top-level fields
+- **The dry run** (`checkImport`, `POST /api/packages/import/check`): columns mapped to the collection's top-level fields
   (SHADE's `fieldFromText` for a CSV cell), relations looked up by slug (`findEntriesBySlug`) and files by name
   (`mediaIdsByFilename`), the entry each row updates found by `id` or slug, every row checked as its save would be
   (`checkEntryWrite`), plus a unique value twice in the file and the entries limit (`roomForEntries`). Nothing is
   written.
-- **The run** (`startImport`, `POST /api/plugins/import/imports`): checked again, the rows kept on an `import_runs` row,
+- **The run** (`startImport`, `POST /api/packages/import/imports`): checked again, the rows kept on an `import_runs` row,
   SHADE's member run started (`startMemberRun`, SHADE decision 0010 point 11: only in this session route, for the member
   signed in with the cookie) and the first batch queued. The job `batch` saves 100 rows per job, each as the member
   with their role as it is at that row (`actAsTeamMember`), through `createEntry` or `saveEntry` (note "Imported"). A
   member no longer active stops the import. Its own batching, not SHADE's data migrations: those are registered in code
   and run once per release, not started by a member with a file. A claim (`claimed_at`) rather than a lock, so a worker
   that stops redoes at most one row. Audited as `import.start`; each row as the save it is.
-- **The result** (`GET /api/plugins/import/imports/:id`, `…/problems.csv`): for the member who started it and admins.
+- **The result** (`GET /api/packages/import/imports/:id`, `…/problems.csv`): for the member who started it and admins.
   Deleted 30 days after it ended (retention kind `import.imports`).
-- **The export** (`GET /api/plugins/import/export.csv?collection=<slug>&locale=<code>`, `server/export.ts`): every
+- **The export** (`GET /api/packages/import/export.csv?collection=<slug>&locale=<code>`, `server/export.ts`): every
   entry's working copy, `id`, `locale`, then each field one cell holds as the import reads it (SHADE's `fieldToText`),
   the fields the member's role hides left out; in another language only the fields with text per language.
 - **Texts:** `admin/locales/{en,nl}.json`, keys under `import.`.
