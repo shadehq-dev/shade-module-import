@@ -111,7 +111,7 @@ const exportUrl = computed(() => {
 <template>
   <UDashboardPanel id="import-collection">
     <template #header>
-      <AdminTopBar :title="t('import.pageTitle', { items })" :parent="items ? { label: items, to: `/collections/${slug}` } : undefined" />
+      <DashTopBar :title="t('import.pageTitle', { items })" :parent="items ? { label: items, to: `/collections/${slug}` } : undefined" />
     </template>
 
     <template #body>
