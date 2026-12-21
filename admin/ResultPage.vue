@@ -72,11 +72,9 @@ const issueText = (issue: ImportIssue) => {
           <p role="status" class="text-muted" data-testid="import-progress">
             {{ t('import.import.result.running', { done: data.done, total: data.total }) }}
           </p>
-          <UAlert
+          <AlertBanner
             v-if="data.error"
-            color="error"
-            variant="subtle"
-            icon="i-lucide-triangle-alert"
+            tone="error"
             :description="data.error"
           />
         </section>
