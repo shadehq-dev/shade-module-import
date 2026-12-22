@@ -8,7 +8,7 @@ stay in core.
 
 ## How it works
 
-- **Where:** a button on every collection's list (the `admin` part's `listActions`) opens
+- **Where:** a button on every collection's list (the `dash` part's `listActions`) opens
   `/modules/import/collection?collection=<slug>`: Import for members who may create or update the collection's entries,
   Export for those who may read it. A collection that is a single entry, or has no drafts, is never imported into.
 - **The file** (`server/file.ts`): CSV in SHADE's dialect, or JSON, an array of objects; at most 5 MB and 5,000 rows.
@@ -31,7 +31,7 @@ stay in core.
 - **The export** (`GET /api/packages/import/export.csv?collection=<slug>&locale=<code>`, `server/export.ts`): every
   entry's working copy, `id`, `locale`, then each field one cell holds as the import reads it (SHADE's `fieldToText`),
   the fields the member's role hides left out; in another language only the fields with text per language.
-- **Texts:** `admin/locales/{en,nl}.json`, keys under `import.`.
+- **Texts:** `dash/locales/{en,nl}.json`, keys under `import.`.
 
 ## Tests
 

@@ -39,11 +39,11 @@ export default defineModule({
     giveUp: (ctx, data: BatchJob, error) => giveUpBatch(ctx, data, error)
   }],
 
-  admin: {
-    locales: 'admin/locales',
+  dash: {
+    locales: 'dash/locales',
     pages: [
-      { path: '/modules/import/collection', name: 'import-collection', file: 'admin/CollectionPage.vue' },
-      { path: '/modules/import/result', name: 'import-result', file: 'admin/ResultPage.vue' }
+      { path: '/modules/import/collection', name: 'import-collection', file: 'dash/CollectionPage.vue' },
+      { path: '/modules/import/result', name: 'import-result', file: 'dash/ResultPage.vue' }
     ],
     // On every collection's list: its import and its CSV (the page shows what the member may do).
     listActions: [
